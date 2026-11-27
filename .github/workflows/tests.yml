@@ -1,0 +1,44 @@
+name: Tests
+
+# Checks what the public app will show before Streamlit Cloud picks up a push: the data's shape,
+# the app rendering every question headless, and that both files are still exact copies of the
+# main repository's (the answers are generated there).
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check . && ruff format --check .
+      - run: pytest -q
+
+  in-sync-with-main-repository:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: DiegoTDDD/sec-filings-rag
+          path: upstream
+          sparse-checkout: dashboard
+      - name: demo_app.py and demo_data.json match dashboard/ in sec-filings-rag
+        run: |
+          cmp demo_app.py upstream/dashboard/demo_app.py
+          cmp demo_data.json upstream/dashboard/demo_data.json

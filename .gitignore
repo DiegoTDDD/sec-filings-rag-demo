@@ -3,3 +3,8 @@
 .env
 .env.*
 !.env.example
+
+# Tool caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/

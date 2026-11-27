@@ -17,7 +17,24 @@ pip install -r requirements.txt
 streamlit run demo_app.py
 ```
 
+## Run the tests
+
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
+
 ## Automated checks
 
+- **Tests** (`tests.yml`) run on every push and pull request, and weekly:
+  - `tests/test_demo_data.py` checks the shape of `demo_data.json`: every company has questions,
+    sources are 10-K/10-Q filings of the question's company, and citation markers point at a
+    listed source.
+  - `tests/test_app.py` runs the app headless (Streamlit `AppTest`) and picks every question: no
+    error, the answer and every source shown.
+  - A second job fails if `demo_app.py` or `demo_data.json` differ from `dashboard/` in the main
+    repository.
 - **Security audit** (`security-audit.yml`) audits every `requirements*.txt` with `pip-audit` whenever dependencies change and every Monday. It fails only when a vulnerable package has a fixed version available.
 - **App health** (`app-health.yml`) opens the [live app](https://sec-filings-rag-demo.streamlit.app) in a real browser after each push and once a day (waking it if it was asleep) and fails if the app shows an error.
+
+Why both kinds of check: [docs/adr/0001](docs/adr/0001-check-the-demo-before-and-after-the-host.md).
