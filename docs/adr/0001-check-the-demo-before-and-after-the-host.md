@@ -19,7 +19,7 @@ after the host has rebuilt it: it notices a broken page, but only once visitors 
   - A second job compares both files with `dashboard/` in sec-filings-rag, where the answers are
     generated. The main repository runs the same comparison from its side; this one also runs
     weekly, so a change there that was never copied here fails here too.
-- **After**: `app-health.yml` keeps opening the live app in a browser after each push and every 4 hours, under the host's 12-hour sleep threshold.
+- **After**: `app-health.yml` keeps opening the live app in a browser after each push and every hour, well under the host's 12-hour sleep threshold.
 
 ## Alternatives considered
 - **Only the live check.** Cheaper, but it reports a problem after visitors have seen it.
