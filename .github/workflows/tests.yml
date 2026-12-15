@@ -26,6 +26,8 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - run: pip install -r requirements-dev.txt
       - run: ruff check . && ruff format --check .
+      - name: Type check
+        run: mypy
       - run: pytest -q
 
   in-sync-with-main-repository:
