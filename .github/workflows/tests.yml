@@ -28,7 +28,7 @@ jobs:
       - run: ruff check . && ruff format --check .
       - name: Type check
         run: mypy
-      - run: pytest -q
+      - run: pytest -q --cov --cov-report=term
 
   in-sync-with-main-repository:
     runs-on: ubuntu-latest
